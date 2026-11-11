@@ -274,6 +274,7 @@ class CompoundList(BaseModel):
     smiles: str
     inchikey: str
     mapped_name: str
+    fda_approval: bool
 
 
 class SubstanceToxicityOutput(BaseModel):
@@ -304,3 +305,4 @@ class SubstanceList(BaseModel):
     name: str
     sid: int
     mapped_name: str
+    fda_approval: bool

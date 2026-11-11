@@ -168,7 +168,7 @@ async def get_substances(
 
 @router.get(
     "/all",
-    summary="Get names, pubchem sids, and the initial mapped names for all substances in AnnotationDB",
+    summary="Get names, pubchem sids, the initial mapped names, and FDA approval status for all substances in AnnotationDB",
     response_model=List[SubstanceList],
 )
 async def get_substance_identifiers(
@@ -182,6 +182,7 @@ async def get_substance_identifiers(
                     Substances.title,
                     Substances.sid,
                     Substances.mapped_name,
+                    Substances.chembl_max_phase,
                 )
                 .distinct()
                 .all()
@@ -203,6 +204,7 @@ async def get_substance_identifiers(
                 "name": row[0],
                 "sid": row[1],
                 "mapped_name": row[2],
+                "fda_approval": row[3] == 4,
             }
         )
 

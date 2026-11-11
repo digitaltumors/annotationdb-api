@@ -307,7 +307,7 @@ async def get_compounds(
 
 @router.get(
     "/all",
-    summary="Get names, pubchem cids, smiles, inchikeys, and the initial mapped names for all compounds in AnnotationDB",
+    summary="Get names, pubchem cids, smiles, inchikeys, the initial mapped names, and FDA approval status for all compounds in AnnotationDB",
     response_model=List[CompoundList],
 )
 async def get_compound_identifiers(
@@ -325,6 +325,7 @@ async def get_compound_identifiers(
                     Compounds.smiles,
                     Compounds.inchikey,
                     Compounds.mapped_name,
+                    Compounds.fda_approval,
                 )
                 .distinct()
                 # .limit(10000)
@@ -350,6 +351,7 @@ async def get_compound_identifiers(
                 "smiles": row[2],
                 "inchikey": row[3],
                 "mapped_name": row[4],
+                "fda_approval": bool(row[5]),
             }
         )
 
