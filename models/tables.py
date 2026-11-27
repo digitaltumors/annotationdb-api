@@ -10,6 +10,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.dialects.mysql import MEDIUMTEXT
+from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from datetime import date, datetime
 
@@ -102,16 +103,10 @@ class Compounds(Base):
         lazy="noload",
     )
 
-    compound_bioassays: Mapped[list["CompoundBioAssays"]] = relationship(
+    bioassays: Mapped[list["CompoundBioAssays"]] = relationship(
         "CompoundBioAssays",
         back_populates="compound",
         cascade="all, delete-orphan",
-    )
-
-    bioassays: Mapped[list["BioAssays"]] = relationship(
-        "BioAssays",
-        secondary="compound_bioassays",
-        back_populates="compounds",
         lazy="noload",
     )
 
@@ -180,12 +175,25 @@ class CompoundBioAssays(Base):
     # ORM Layer
     compound: Mapped["Compounds"] = relationship(
         "Compounds",
-        back_populates="compound_bioassays",
+        back_populates="bioassays",
     )
     bioassay: Mapped["BioAssays"] = relationship(
         "BioAssays",
         back_populates="compound_bioassays",
     )
+
+    # Pull assay metadata directly onto each compound-bioassay row
+    aid = association_proxy("bioassay", "aid")
+    version = association_proxy("bioassay", "version")
+    assay_name = association_proxy("bioassay", "assay_name")
+    source_name = association_proxy("bioassay", "source_name")
+    source_id = association_proxy("bioassay", "source_id")
+    description_combined = association_proxy("bioassay", "description_combined")
+    protocol_combined = association_proxy("bioassay", "protocol_combined")
+    comment_combined = association_proxy("bioassay", "comment_combined")
+    activity_outcome_method = association_proxy("bioassay", "activity_outcome_method")
+    target_name = association_proxy("bioassay", "target_name")
+    target_protein_accession = association_proxy("bioassay", "target_protein_accession")
 
 
 class BioAssays(Base):
@@ -209,12 +217,6 @@ class BioAssays(Base):
     compound_bioassays: Mapped[list["CompoundBioAssays"]] = relationship(
         "CompoundBioAssays",
         back_populates="bioassay",
-    )
-
-    compounds: Mapped[list["Compounds"]] = relationship(
-        "Compounds",
-        secondary="compound_bioassays",
-        back_populates="bioassays",
     )
 
 
