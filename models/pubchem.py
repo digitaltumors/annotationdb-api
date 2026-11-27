@@ -60,8 +60,8 @@ class DailyMedLabel(BaseModel):
     warnings_and_precautions: Optional[str] = None
     adverse_reactions: Optional[str] = None
 
-
-class Bioassay(BaseModel):
+# General assay metadata (bioassays table)
+class BioassayMetadata(BaseModel):
     aid: int
     version: Optional[int] = None
     assay_name: Optional[str] = None
@@ -73,11 +73,20 @@ class Bioassay(BaseModel):
     activity_outcome_method: Optional[int] = None
     target_name: Optional[str] = None
     target_protein_accession: Optional[str] = None
+
+
+# Compound specific activity (compound_bioassays table)
+class CompoundBioassayActivity(BaseModel):
     activity_outcome: Optional[str] = None
     activity_value: Optional[float] = None
     activity_name: Optional[str] = None
     target_accession: Optional[str] = None
     target_geneid: Optional[str] = None
+
+
+# Flat API output compound specific assay activity and assay metadata
+class Bioassay(CompoundBioassayActivity, BioassayMetadata):
+    pass
 
 class Mechanism(BaseModel):
     molecule_chembl_id: str
@@ -198,78 +207,6 @@ class PubchemOutput(BaseModel):
     dict_rank_toxicity: Optional[DICT_Rank_Toxicity | None] = None
     dailymed_label: Optional[DailyMedLabel | None] = None
     query_field: Optional[str] = None
-
-
-class PubChemOutputWithBioassayIds(BaseModel):
-    cid: int
-    title: str
-    mapped_name: str
-    molecule_chembl_id: Optional[str] = None
-    molecule_chembl_id_from_synonyms: Optional[bool] = False
-    molecular_formula: str
-    molecular_weight: str
-    smiles: str
-    connectivity_smiles: str
-    inchi: str
-    inchikey: str
-    iupac_name: str
-    xlogp: float
-    exact_mass: str
-    monoisotopic_mass: str
-    tpsa: float
-    complexity: int
-    charge: int
-    h_bond_donor_count: int
-    h_bond_acceptor_count: int
-    rotatable_bond_count: int
-    heavy_atom_count: int
-    isotope_atom_count: int
-    atom_stereo_count: int
-    defined_atom_stereo_count: int
-    undefined_atom_stereo_count: int
-    bond_stereo_count: int
-    defined_bond_stereo_count: int
-    undefined_bond_stereo_count: int
-    covalent_unit_count: int
-    volume_3d: float
-    x_steric_quadrupole_3d: float
-    y_steric_quadrupole_3d: float
-    z_steric_quadrupole_3d: float
-    feature_count_3d: int
-    feature_acceptor_count_3d: int
-    feature_donor_count_3d: int
-    feature_anion_count_3d: int
-    feature_cation_count_3d: int
-    feature_ring_count_3d: int
-    feature_hydrophobe_count_3d: int
-    conformer_model_rmsd_3d: float
-    effective_rotor_count_3d: int
-    conformer_count_3d: int
-    fingerprint_2d: str
-    patent_count: int
-    patent_family_count: int
-    literature_count: int
-    annotation_types: str
-    annotation_type_count: int
-    chembl_max_phase: int
-    drug_like: bool
-    fda_approval: bool
-    date_added: datetime
-
-    # ORM relationship fields
-    mechanisms: Optional[list[Mechanism] | None] = None
-    drug_indications: Optional[list[DrugIndication] | None] = None
-    toxicity: Optional[list[Toxicity]] = None
-    diril_toxicity: Optional[DIRIL_Toxicity | None] = None
-    dict_rank_toxicity: Optional[DICT_Rank_Toxicity | None] = None
-    dailymed_label: Optional[DailyMedLabel | None] = None
-    bioassays: Optional[list[int]] = []
-    query_field: Optional[str] = None
-
-
-class CompoundManyNewResponse(BaseModel):
-    compounds: list[PubChemOutputWithBioassayIds]
-    bioassays: dict[int, Bioassay]
 
 
 class CompoundList(BaseModel):
