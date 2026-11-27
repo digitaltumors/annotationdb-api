@@ -171,6 +171,11 @@ class CompoundBioAssays(Base):
         ForeignKey("pubchem_compounds.cid", ondelete="CASCADE"),
         primary_key=True,
     )
+    activity_outcome: Mapped[str] = mapped_column(String(64), nullable=True)
+    activity_value: Mapped[float] = mapped_column(Float, nullable=True)
+    activity_name: Mapped[str] = mapped_column(String(100), nullable=True)
+    target_accession: Mapped[str] = mapped_column(String(255), nullable=True)
+    target_geneid: Mapped[str] = mapped_column(String(255), nullable=True)
 
     # ORM Layer
     compound: Mapped["Compounds"] = relationship(
@@ -197,7 +202,7 @@ class BioAssays(Base):
     description_combined: Mapped[str] = mapped_column(Text)
     protocol_combined: Mapped[str] = mapped_column(Text, nullable=True)
     comment_combined: Mapped[str] = mapped_column(Text, nullable=True)
-    activity_outcome_method: Mapped[int] = mapped_column(Integer, nullable=True)
+    activity_outcome_method: Mapped[str] = mapped_column(String(1), nullable=True)
     target_name: Mapped[str] = mapped_column(Text, nullable=True)
     target_protein_accession: Mapped[str] = mapped_column(Text, nullable=True)
 
@@ -256,7 +261,6 @@ class DIRIL_Toxicity(Base):
         back_populates="diril_toxicity",
     )
 
-
 class DICT_Rank_Toxicity(Base):
     __tablename__ = "dict_rank_toxicity"
 
@@ -279,7 +283,7 @@ class DICT_Rank_Toxicity(Base):
     )
 
 
-# One DailyMed Structured Product Label (SPL) per approved drug (ChEMBL max_phase == 4).
+# One DailyMed Structured Product Label (SPL) per compound.
 class DailyMedLabel(Base):
     __tablename__ = "dailymed_label"
 

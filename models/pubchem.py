@@ -73,7 +73,11 @@ class Bioassay(BaseModel):
     activity_outcome_method: Optional[int] = None
     target_name: Optional[str] = None
     target_protein_accession: Optional[str] = None
-
+    activity_outcome: Optional[str] = None
+    activity_value: Optional[float] = None
+    activity_name: Optional[str] = None
+    target_accession: Optional[str] = None
+    target_geneid: Optional[str] = None
 
 class Mechanism(BaseModel):
     molecule_chembl_id: str
