@@ -35,10 +35,9 @@ class DICT_Rank_Toxicity(BaseModel):
     keywords: str
 
 
-# One DailyMed Structured Product Label (SPL) per approved drug (ChEMBL max_phase == 4)
+# One DailyMed Structured Product Label (SPL) per compound.
 class DailyMedLabel(BaseModel):
     pubchem_cid: int
-    molecule_chembl_id: Optional[str] = None
     # How the drug was matched to DailyMed
     unii: Optional[str] = None
     unii_source: str

@@ -294,7 +294,6 @@ class DailyMedLabel(Base):
         ForeignKey("pubchem_compounds.cid", ondelete="CASCADE"),
         primary_key=True,
     )
-    molecule_chembl_id: Mapped[str] = mapped_column(String(200), nullable=True)
     # unii was used to map the drug to DailyMed
     unii: Mapped[str] = mapped_column(String(10), nullable=True)
     unii_source: Mapped[str] = mapped_column(String(50))
