@@ -121,10 +121,6 @@ GOLDEN_BIOASSAYS = [
 
 load_dotenv(override=True)
 
-print(len(GOLDEN_BIOASSAYS))
-print(len(set(GOLDEN_BIOASSAYS)))
-print(set(GOLDEN_BIOASSAYS))
-
 router = APIRouter(prefix="/compound", tags=["Compounds"])
 
 
